@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 repo_root=$(git rev-parse --show-toplevel)
-ctb="${1:-$repo_root/../compile-time-browser}"
+ctb="${1:-$repo_root/../../browser/compile-time-browser}"
 [ -d "$ctb/include/ctbrowser" ] || { echo "compile-time-browser not found at $ctb (pass its path)" >&2; exit 1; }
 
 archive=$(ls -t "$repo_root"/dist/clang-std-embed-*-linux-x86_64.tar.xz 2>/dev/null | head -1)
